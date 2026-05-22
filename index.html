@@ -1,0 +1,683 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f2eb;
+    --accent: #e84f2b;
+    --accent2: #2b5be8;
+    --muted: #6b6760;
+    --border: #d4d0c8;
+    --card: #eceae3;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 40px 48px 48px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 20%, rgba(232,79,43,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(43,91,232,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: repeating-linear-gradient(to bottom, var(--border) 0, var(--border) 6px, transparent 6px, transparent 14px);
+    opacity: .5;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .nav-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 40px;
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1.5px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+  }
+
+  .hero-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .hero-stat .num span { color: var(--accent); }
+
+  .hero-stat .caption {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .05em;
+    margin-top: 4px;
+  }
+
+  .hero-stats { display: flex; gap: 48px; }
+
+  .scroll-hint {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: var(--muted);
+    opacity: .4;
+  }
+
+  /* ── PURPOSE ── */
+  .purpose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .purpose-left {
+    padding: 64px 48px;
+    border-right: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .purpose-label {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    opacity: .5;
+    margin-bottom: 28px;
+  }
+
+  .purpose-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.5px;
+  }
+
+  .purpose-quote strong {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .purpose-right {
+    padding: 64px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .purpose-right p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 380px;
+  }
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .pillar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .pillar-icon {
+    width: 36px; height: 36px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 80px 48px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -3px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .service-card {
+    background: var(--paper);
+    padding: 36px 32px;
+    transition: background .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:hover { background: var(--card); }
+
+  .service-card::before {
+    content: attr(data-num);
+    position: absolute;
+    bottom: -12px; right: 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--border);
+    opacity: .5;
+    line-height: 1;
+  }
+
+  .service-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--accent);
+    background: rgba(232,79,43,.08);
+    border: 1px solid rgba(232,79,43,.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -.3px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── TEAM ── */
+  .team {
+    padding: 80px 48px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 2px solid var(--ink);
+    margin-top: 48px;
+  }
+
+  .team-row {
+    display: grid;
+    grid-template-columns: 48px 240px 1fr auto;
+    align-items: center;
+    gap: 0;
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    transition: background .2s;
+    cursor: default;
+  }
+
+  .team-row:last-child { border-bottom: none; }
+  .team-row:hover { background: var(--card); }
+
+  .team-index {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--border);
+  }
+
+  .team-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+  }
+
+  .team-focus {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
+  }
+
+  .team-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1.5px solid;
+  }
+
+  .badge-purple { color: #534AB7; border-color: #AFA9EC; background: #EEEDFE; }
+  .badge-teal   { color: #0F6E56; border-color: #5DCAA5; background: #E1F5EE; }
+  .badge-coral  { color: #993C1D; border-color: #F0997B; background: #FAECE7; }
+  .badge-blue   { color: #185FA5; border-color: #85B7EB; background: #E6F1FB; }
+  .badge-amber  { color: #854F0B; border-color: #EF9F27; background: #FAEEDA; }
+
+  /* ── CLOSING ── */
+  .closing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 50vh;
+  }
+
+  .closing-left {
+    padding: 72px 48px;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-left::before {
+    content: 'AP';
+    position: absolute;
+    bottom: -40px; right: -20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 160px;
+    font-weight: 800;
+    opacity: .1;
+    line-height: 1;
+  }
+
+  .closing-cta {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .closing-sub {
+    font-size: 15px;
+    opacity: .85;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 320px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .closing-right {
+    padding: 72px 48px;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    opacity: .4;
+    margin-bottom: 28px;
+  }
+
+  .contact-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .contact-item .c-label {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .4;
+  }
+
+  .contact-item .c-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    opacity: .3;
+    letter-spacing: .05em;
+  }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label { animation: fadeUp .6s ease both; }
+  .hero-title { animation: fadeUp .6s .15s ease both; }
+  .hero-desc  { animation: fadeUp .6s .3s ease both; }
+  .hero-footer { animation: fadeUp .6s .45s ease both; }
+</style>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-line"></div>
+  <nav class="nav">
+    <div class="logo"><span class="logo-dot"></span>Appy Pie</div>
+    <span class="nav-tag">App Development Studio</span>
+  </nav>
+  <div class="hero-body">
+    <div class="hero-label">Empowering emerging businesses</div>
+    <h1 class="hero-title">Build.<br><em>Launch.</em><br>Thrive.</h1>
+    <p class="hero-desc">Tailored app solutions for businesses ready to grow — with equal focus on your goals and your customers' experience.</p>
+  </div>
+  <div class="hero-footer">
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">5<span>+</span></div>
+        <div class="caption">Specialist roles</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">4<span>×</span></div>
+        <div class="caption">Core service areas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">1<span>st</span></div>
+        <div class="caption">Class support at every stage</div>
+      </div>
+    </div>
+    <div class="scroll-hint">Our story</div>
+  </div>
+</section>
+
+<!-- PURPOSE -->
+<section class="purpose">
+  <div class="purpose-left">
+    <div class="purpose-label">Our purpose</div>
+    <div class="purpose-quote">
+      We exist to create <strong>tailored solutions</strong> for emerging businesses — empowering them to <strong>launch, grow,</strong> and <strong>thrive.</strong>
+    </div>
+  </div>
+  <div class="purpose-right">
+    <p>We deeply understand each client's core business model, identify their strengths, and address their challenges — with equal focus on the business owner's goals and their customers' needs.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="pillar-icon">🎯</div>Deep client understanding</div>
+      <div class="pillar"><div class="pillar-icon">🤝</div>Owner &amp; customer alignment</div>
+      <div class="pillar"><div class="pillar-icon">🚀</div>End-to-end journey support</div>
+      <div class="pillar"><div class="pillar-icon">⭐</div>Highest quality commitment</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section-header">
+    <h2 class="section-title">What we<br>deliver</h2>
+    <div class="section-num">02</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-num="01">
+      <div class="service-tag">Discovery</div>
+      <div class="service-name">Client Engagement</div>
+      <div class="service-desc">Discovery sessions, requirements gathering, ongoing progress communication, and post-launch iteration planning — from first meeting to long-term partnership.</div>
+    </div>
+    <div class="service-card" data-num="02">
+      <div class="service-tag">Build</div>
+      <div class="service-name">App Development</div>
+      <div class="service-desc">End-to-end mobile app design and build — cross-platform or native — with full UI/UX, API integration, and app store submission handled by our team.</div>
+    </div>
+    <div class="service-card" data-num="03">
+      <div class="service-tag">Grow</div>
+      <div class="service-name">Marketing &amp; Sales</div>
+      <div class="service-desc">Lead generation, proposal writing, content and brand management, and CRM — so your business keeps growing while we keep building.</div>
+    </div>
+    <div class="service-card" data-num="04">
+      <div class="service-tag">Quality</div>
+      <div class="service-name">QA &amp; Testing</div>
+      <div class="service-desc">Rigorous functional, regression, and UAT testing across devices and platforms. Nothing ships without our sign-off. Fewer bugs, happier clients.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="section-header">
+    <h2 class="section-title">The team<br>behind it</h2>
+    <div class="section-num">03</div>
+  </div>
+  <div class="team-list">
+    <div class="team-row">
+      <div class="team-index">01</div>
+      <div class="team-role">Manager &amp; Team Leader</div>
+      <div class="team-focus">Project planning · Client relations · Team coordination · Budget oversight</div>
+      <span class="team-badge badge-purple">Leadership</span>
+    </div>
+    <div class="team-row">
+      <div class="team-index">02</div>
+      <div class="team-role">Mobile App Developer</div>
+      <div class="team-focus">Cross-platform builds · API integration · Code review · Bug resolution</div>
+      <span class="team-badge badge-teal">Development</span>
+    </div>
+    <div class="team-row">
+      <div class="team-index">03</div>
+      <div class="team-role">UI/UX Developer</div>
+      <div class="team-focus">User research · Wireframes &amp; prototypes · Design systems · Handoff</div>
+      <span class="team-badge badge-coral">Design</span>
+    </div>
+    <div class="team-row">
+      <div class="team-index">04</div>
+      <div class="team-role">Marketing &amp; Sales Officer</div>
+      <div class="team-focus">Lead generation · Proposals · Brand &amp; content · CRM pipeline</div>
+      <span class="team-badge badge-blue">Growth</span>
+    </div>
+    <div class="team-row">
+      <div class="team-index">05</div>
+      <div class="team-role">QA &amp; Testing Officer</div>
+      <div class="team-focus">Test plans · Defect tracking · Device compatibility · Release sign-off</div>
+      <span class="team-badge badge-amber">Quality</span>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-left">
+    <div class="closing-cta">Ready to build something great?</div>
+    <div class="closing-sub">We partner with emerging businesses at every stage — from your first idea to a polished, market-ready app.</div>
+  </div>
+  <div class="closing-right">
+    <div>
+      <div class="contact-label">Get in touch</div>
+      <div class="contact-item">
+        <div class="c-label">Email</div>
+        <div class="c-value">hello@appypie.com.au</div>
+      </div>
+      <div class="contact-item">
+        <div class="c-label">Website</div>
+        <div class="c-value">www.appypie.com.au</div>
+      </div>
+      <div class="contact-item">
+        <div class="c-label">Location</div>
+        <div class="c-value">Melbourne, Australia</div>
+      </div>
+    </div>
+    <div class="footer-note">© 2025 Appy Pie App Development Studio. All rights reserved.</div>
+  </div>
+</section>
